@@ -55,7 +55,7 @@ BaselineOfSuperluminal >> setUpDependencies: spec [
 		project: 'Teapot-Deployment' copyFrom: 'Teapot' with: [ spec loads: 'Deployment' ].
 
 	spec
-		baseline: 'Teachable' with: [ spec repository: 'github://ba-st-dependencies/Teachable:move-to-buoy-v9' ];
+		baseline: 'Teachable' with: [ spec repository: 'github://ba-st-dependencies/Teachable:v5' ];
 		project: 'Teachable-Core' copyFrom: 'Teachable' with: [ spec loads: 'Core' ].
 		
 	spec 
