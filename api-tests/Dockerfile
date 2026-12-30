@@ -3,8 +3,7 @@ FROM ghcr.io/ba-st/pharo-loader:v14.0.1 AS loader
 
 COPY --chown=pharo:users ./source /opt/pharo/source
 COPY --chown=pharo:users ./.git /opt/pharo/.git
-COPY --chown=pharo:users ./api-tests/load-examples.st /opt/pharo/load-examples.st
-RUN pharo st --save --quit load-examples.st
+RUN pharo metacello install gitlocal://. Superluminal --groups Examples
 
 # Stage 2: Copy the resulting Pharo.image with our project loaded
 # into a new docker image with just the vm
