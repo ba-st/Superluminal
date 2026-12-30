@@ -1,13 +1,13 @@
 # Stage 1: Load the project
-FROM ghcr.io/ba-st/pharo-loader:v13.1.2 AS loader
+FROM ghcr.io/ba-st/pharo-loader:v14.0.1 AS loader
 
 COPY --chown=pharo:users ./source /opt/pharo/source
 COPY --chown=pharo:users ./.git /opt/pharo/.git
-RUN pharo metacello install gitlocal://. BaselineOfSuperluminal --groups=Examples
+RUN pharo metacello install gitlocal://. Superluminal --groups Examples
 
 # Stage 2: Copy the resulting Pharo.image with our project loaded
 # into a new docker image with just the vm
-FROM ghcr.io/ba-st/launchpad:v8
+FROM ghcr.io/ba-st/launchpad:v9
 
 COPY --from=loader --chown=pharo:users /opt/pharo/Pharo.image ./
 COPY --from=loader --chown=pharo:users /opt/pharo/Pharo*.sources ./
